@@ -62,12 +62,12 @@ export const Register = () => {
         }
     };
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-[#c4fde5] to-[#F2ECE9] px-4">
-            <div className="absolute top-4 left-4">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-[#c4fde5] to-[#F2ECE9] px-4 py-6">
+            <div className="mb-4 sm:mb-0 sm:absolute sm:top-4 sm:left-4">
                 <img
                     src="/src/assets/Sora-Logo.png"
                     alt="Your Company"
-                    className="h-10 sm:h-16 md:h-18 w-auto max-w-[150px]"
+                    className="h-12 sm:h-16 md:h-18 w-auto max-w-[150px]"
                 />
             </div>
             <div className="flex flex-col justify-center w-full max-w-md rounded-xl px-4 sm:px-8 py-6 sm:py-10 bg-[#287b60] text-white text-sm shadow-lg">

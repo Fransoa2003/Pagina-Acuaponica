@@ -1,4 +1,5 @@
 import React from "react";
+import { HOST_SERVER } from "@/config";
 import { TrendingUp } from "lucide-react";
 import { Label, PolarRadiusAxis, RadialBar, RadialBarChart } from "recharts";
 
@@ -17,7 +18,61 @@ import {
 } from "@/components/ui/chart";
 
 export const Ph = () => {
-  const chartData = [{ month: "january", Ph: 6, PhMax: 10 }];
+  const [phdata, setPhData] = React.useState(0);
+    
+    // Límite visual: Si pasa de 699 se pone rojo (según tu código anterior)
+    const color = phdata > 699 ? '#F54927' : "var(--chart-2)";
+  
+    // --- FUNCIÓN PARA ENVIAR AL BACKEND ---
+    async function enviarAlerta(valor) {
+      try {
+        // Enviamos el valor al backend siempre.
+        // El backend decidirá si es alerta (si sube) o reset (si baja).
+        await fetch(`${HOST_SERVER}/api/email/send-alert`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          // Enviamos la clave 'ph' que es la que espera tu ruta
+          body: JSON.stringify({ ph: valor })
+        });
+      } catch (error) {
+        console.error("Error reportando pH:", error);
+      }
+    }
+  
+    React.useEffect(() => {
+      async function fetchData() {
+        try {
+          const respuesta = await fetch(`${HOST_SERVER}/api/esp/traer-datos`);
+          if (!respuesta.ok) return;
+  
+          const dataJson = await respuesta.json();
+          const datos = dataJson.valor;
+  
+          // Validamos que existan datos
+          if (datos && Array.isArray(datos) && datos.length > 0) {
+             // 2. Tomamos solo el último dato (el más reciente)
+             const ultimoDato = datos[datos.length - 1];
+             
+             // Usamos el campo específico de tu base de datos: 'ph'
+             const valorPh = Number(ultimoDato.ph);
+  
+             if (!isNaN(valorPh)) {
+               setPhData(valorPh);
+               
+               // 3. Enviamos el dato al backend para gestionar la alerta
+               enviarAlerta(valorPh);
+             }
+          }
+        } catch (error) {
+          console.error("Error fetching data:", error);
+        }
+      }
+  
+      fetchData(); // Ejecutar inmediatamente al cargar
+      const interval = setInterval(fetchData, 50000); // Repetir cada 50s
+      return () => clearInterval(interval);
+    }, []);
+  const chartData = [{ month: "actual", ph: phdata, PhMax: 10 - phdata }];
 
   const chartConfig = {
     desktop: {
@@ -58,11 +113,11 @@ export const Ph = () => {
                           className="fill-black text-2xl font-bold"
                         >
                           {/* {totalVisitors.toLocaleString()} */}
-                          6
+                          {phdata}
                         </tspan>
                         <tspan
                           x={viewBox.cx}
-                          y={(viewBox.cy || 0) + 4}
+                          y={(viewBox.cy || 0) + 10}
                           className="fill-black"
                         >
                           Ph
@@ -75,15 +130,15 @@ export const Ph = () => {
               />
             </PolarRadiusAxis>
             <RadialBar
-              dataKey="Ph"
+              dataKey="PhMax"
               stackId="a"
               cornerRadius={5}
               fill="var(--chart-1)"
               className="stroke-transparent stroke-2"
             />
             <RadialBar
-              dataKey="PhMax"
-              fill="var(--chart-2)"
+              dataKey="ph"
+              fill={color}
               stackId="a"
               cornerRadius={5}
               className="stroke-transparent stroke-2"

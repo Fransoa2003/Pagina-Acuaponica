@@ -65,10 +65,10 @@ export const Conductividad = () => {
     }
 
     fetchData();
-    const interval = setInterval(fetchData, 3000);
+    const interval = setInterval(fetchData, 50000);
     return () => clearInterval(interval);
   }, []);
-  const chartData = [{ month: "january", conductividad: condu, conductividadMax: 800-condu }];
+  const chartData = [{ month: "january", conductividad: condu, conductividadMax: 1-condu }];
 
   const chartConfig = {
     desktop: {

@@ -66,7 +66,7 @@ export const Temperatura = () => {
     }
 
     fetchData(); // Ejecutar inmediatamente
-    const interval = setInterval(fetchData, 3000); // Repetir cada 3s
+    const interval = setInterval(fetchData, 50000); // Repetir cada 50s
     return () => clearInterval(interval);
   }, []);
 

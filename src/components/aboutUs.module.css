@@ -1,0 +1,170 @@
+﻿.container {
+  flex: 1;
+  padding: 2rem 1rem 3rem;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  font-size: clamp(1.85rem, 5vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: #a8d8ea;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 1040px;
+  margin: 0 auto 3rem;
+  justify-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 320px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.imgWrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px solid rgba(168, 216, 234, 0.5);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+  line-height: 1.3;
+}
+
+.role {
+  font-size: 0.85rem;
+  color: #a8d8ea;
+  line-height: 1.4;
+}
+
+.groupSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.groupPhoto {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.thanksBox {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.25rem;
+  backdrop-filter: blur(8px);
+}
+
+.thanksTitle {
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  margin-bottom: 0.85rem;
+  color: #a8d8ea;
+}
+
+.thanks {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #d0eaf5;
+  margin-bottom: 0.8rem;
+}
+
+.thanks:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 540px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 3rem 2rem;
+  }
+
+  .subtitle {
+    margin-bottom: 3rem;
+  }
+
+  .imgWrapper {
+    width: 140px;
+    height: 140px;
+  }
+
+  .groupSection {
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .thanksBox {
+    padding: 2rem;
+  }
+
+  .thanks {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+}

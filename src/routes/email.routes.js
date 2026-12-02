@@ -17,7 +17,7 @@ async function enviarCorreo(asunto, mensaje) {
   try {
     const data = await resend.emails.send({
       from: "onboarding@resend.dev",
-      to: "zt220110386@zapotlanejo.tecmm.edu.mx", // Tu correo
+      to: "zt220110386@zapotlanejo.tecmm.edu.mx", 
       subject: asunto,
       html: `<div style="font-family: sans-serif;">
               <h2 style="color: #d9534f;">⚠️ Alerta SORA</h2>
@@ -26,10 +26,10 @@ async function enviarCorreo(asunto, mensaje) {
               <p style="font-size: 12px; color: grey;">Monitoreo automático.</p>
              </div>`
     });
-    console.log(`✅ Correo enviado: ${asunto}`);
+    console.log(`---------> Correo enviado: ${asunto}`);
     return true;
   } catch (error) {
-    console.error("❌ Error enviando correo:", error);
+    console.error("-----------------> Error enviando correo:", error);
     return false;
   }
 }
@@ -46,7 +46,7 @@ router.post("/send-alert", async (req, res) => {
         alertaConductividadEnviada = true; // Bloqueamos
       } else if (conductividad <= LIMITE && alertaConductividadEnviada) {
         alertaConductividadEnviada = false; // Desbloqueamos
-        console.log("🔄 Conductividad normalizada.");
+        console.log("-> Conductividad normalizada.");
       }
     }
 
@@ -58,7 +58,7 @@ router.post("/send-alert", async (req, res) => {
         alertaSolidosEnviada = true;
       } else if (solidos <= LIMITE && alertaSolidosEnviada) {
         alertaSolidosEnviada = false;
-        console.log("🔄 Sólidos normalizados.");
+        console.log("-> Sólidos normalizados.");
       }
     }
 
@@ -70,7 +70,7 @@ router.post("/send-alert", async (req, res) => {
         alertaTemperaturaEnviada = true;
       } else if (temperatura <= LIMITE && alertaTemperaturaEnviada) {
         alertaTemperaturaEnviada = false;
-        console.log("🔄 Temperatura normalizada.");
+        console.log("->Temperatura normalizada.");
       }
     }
 

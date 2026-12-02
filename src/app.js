@@ -25,7 +25,7 @@ app.use(cookieParser());
 
 //HABILITAMOS LA ENTRADA DE ORIGEN DE PETICION A LA DIRECCION DEL SERVIDOR
 app.use(cors({
-    origin: ['http://162.16.15.91:5173','http://localhost:5173'],
+    origin: ['http://10.0.0.196:5173','http://localhost:5173'],
     methods: ['GET','POST','PUT','DELETE'],
     credentials: true
 }));

@@ -43,3 +43,78 @@ export const obtenerDatos = async (req,res) => {
         res.status(500).send(err.message);
     }
 };
+
+const RANGOS_HISTORICOS = {
+    dia: { dias: 1, formato: "%Y-%m-%d %H:00" },
+    semana: { dias: 7, formato: "%Y-%m-%d" },
+    mes: { dias: 30, formato: "%Y-%m-%d" },
+};
+
+export const obtenerHistoricos = async (req, res) => {
+    try {
+        res.set({
+            "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+            Pragma: "no-cache",
+            Expires: "0",
+            "Surrogate-Control": "no-store",
+        });
+
+        const rango = typeof req.query.rango === "string" ? req.query.rango.toLowerCase() : "semana";
+        const configRango = RANGOS_HISTORICOS[rango] || RANGOS_HISTORICOS.semana;
+
+        const tzParam = typeof req.query.tz === "string" ? req.query.tz.trim() : "";
+        const tzValida = /^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+)+$|^[+-]\d{2}:\d{2}$/.test(tzParam)
+            ? tzParam
+            : "America/Mexico_City";
+
+        const fechaInicio = new Date(Date.now() - configRango.dias * 24 * 60 * 60 * 1000);
+
+        const datos = await Esp.aggregate([
+            {
+                $addFields: {
+                    fechaBase: { $ifNull: ["$createdAt", { $toDate: "$_id" }] },
+                },
+            },
+            {
+                $match: {
+                    fechaBase: { $gte: fechaInicio },
+                },
+            },
+            {
+                $group: {
+                    _id: {
+                        $dateToString: {
+                            format: configRango.formato,
+                            date: "$fechaBase",
+                            timezone: tzValida,
+                        },
+                    },
+                    fechaOrden: { $min: "$fechaBase" },
+                    ph: { $avg: "$ph" },
+                    temperatura: { $avg: "$temperatura" },
+                    solidosdisueltos: { $avg: "$solidosdisueltos" },
+                    conductividad: { $avg: "$conductividad" },
+                    muestras: { $sum: 1 },
+                },
+            },
+            {
+                $sort: { fechaOrden: 1 },
+            },
+            {
+                $project: {
+                    _id: 0,
+                    fecha: "$_id",
+                    ph: { $round: ["$ph", 2] },
+                    temperatura: { $round: ["$temperatura", 2] },
+                    solidos: { $round: ["$solidosdisueltos", 2] },
+                    conductividad: { $round: ["$conductividad", 2] },
+                    muestras: 1,
+                },
+            },
+        ]);
+
+        res.status(200).json({ rango, datos });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+};

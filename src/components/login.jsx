@@ -28,7 +28,7 @@ export const Login = () => {
         });
 
         if (res.ok) {
-            navigate("/homedashboard");
+            navigate("/dashboard");
         } else {
             const data = await res.text();
             alert("Error: " + data);
@@ -40,12 +40,12 @@ export const Login = () => {
     };
     return (
         
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-[#c4fde5] to-[#F2ECE9] px-4">
-            <div className="absolute top-4 left-4">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-[#c4fde5] to-[#F2ECE9] px-4 py-6">
+            <div className="mb-4 sm:mb-0 sm:absolute sm:top-4 sm:left-4">
                 <img
                     src="/src/assets/Sora-Logo.png"
                     alt="Your Company"
-                    className="h-18 w-auto"
+                    className="h-14 sm:h-18 w-auto"
                 />
             </div>
             <div className="flex flex-col justify-center w-full max-w-md rounded-xl px-4 sm:px-8 py-6 sm:py-10 bg-[#287b60] text-white text-sm shadow-lg">
@@ -92,6 +92,7 @@ export const Login = () => {
                 >
                     Acceder
                 </button>
+                
                 </form>
             </div>
         </div>

@@ -70,7 +70,7 @@ export const Solidos = () => {
     }
 
     fetchData(); // Ejecutar inmediatamente al cargar
-    const interval = setInterval(fetchData, 3000); // Repetir cada 3s
+    const interval = setInterval(fetchData, 50000); // Repetir cada 50s
     return () => clearInterval(interval);
   }, []);
 
