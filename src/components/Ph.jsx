@@ -20,8 +20,8 @@ import {
 export const Ph = () => {
   const [phdata, setPhData] = React.useState(0);
     
-    // Límite visual: Si pasa de 699 se pone rojo (según tu código anterior)
-    const color = phdata > 699 ? '#F54927' : "var(--chart-2)";
+    // Límite visual: Si llega a 8 o más se marca rojo
+    const color = phdata >= 8 ? '#F54927' : "var(--chart-2)";
   
     // --- FUNCIÓN PARA ENVIAR AL BACKEND ---
     async function enviarAlerta(valor) {
@@ -72,16 +72,19 @@ export const Ph = () => {
       const interval = setInterval(fetchData, 50000); // Repetir cada 50s
       return () => clearInterval(interval);
     }, []);
-  const chartData = [{ month: "actual", ph: phdata, PhMax: 10 - phdata }];
+  const PH_MAX = 10;
+  const chartData = [
+    { month: "actual", ph: phdata, PhMax: Math.max(0, PH_MAX - phdata) },
+  ];
 
   const chartConfig = {
-    desktop: {
-      label: "Desktop",
-      color: "var(--chart-1)",
+    ph: {
+      label: "pH",
+      color: color,
     },
-    mobile: {
-      label: "Mobile",
-      color: "var(--chart-2)",
+    PhMax: {
+      label: "PhMax",
+      color: "var(--chart-1)",
     },
   };
   return (
@@ -99,7 +102,34 @@ export const Ph = () => {
           >
             <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent hideLabel />}
+              content={
+                <ChartTooltipContent
+                  hideLabel
+                  formatter={(value, name, item) => {
+                    const esMax = name === "PhMax";
+                    const etiqueta = esMax ? "PhMax" : "pH";
+                    const valorMostrado = esMax ? PH_MAX : phdata;
+                    const indicadorColor = esMax
+                      ? "var(--chart-1)"
+                      : item?.payload?.fill || color;
+
+                    return (
+                      <div className="flex flex-1 items-center justify-between gap-4">
+                        <span className="text-muted-foreground flex items-center gap-1.5">
+                          <span
+                            className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
+                            style={{ backgroundColor: indicadorColor }}
+                          />
+                          {etiqueta}
+                        </span>
+                        <span className="text-foreground font-mono font-medium tabular-nums">
+                          {valorMostrado}
+                        </span>
+                      </div>
+                    );
+                  }}
+                />
+              }
             />
             <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
               <Label
